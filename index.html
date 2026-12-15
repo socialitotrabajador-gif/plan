@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diseño del Plan de Intervención del Distrito de Yunguyo</title>
+<style>
+:root{--navy:#0b1d3f;--lake:#0f4c75;--teal:#19c3b1;--gold:#f6b93b;--terra:#ef6a4b;--cream:#fdf6e3;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050d1f;overflow:hidden;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;perspective:1700px;z-index:1}
+.slide{position:absolute;inset:0;padding:44px 64px 52px;opacity:0;pointer-events:none;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;overflow:hidden;border-radius:22px}
+.slide.future{transform:translateX(160px) rotateY(30deg) scale(.94)}
+.slide.past{transform:translateX(-160px) rotateY(-30deg) scale(.94)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,29,63,.78),rgba(15,76,117,.55));z-index:-1;border-radius:22px;border:1px solid var(--line)}
+.chip{display:inline-block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:linear-gradient(90deg,var(--gold),#ffd77a);padding:5px 14px;border-radius:30px;font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:58px;line-height:1.08;margin:14px 0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:46px;margin:12px 0 6px;line-height:1.12}
+h2::after{content:"";display:block;width:110px;height:5px;border-radius:5px;margin-top:10px;background:linear-gradient(90deg,var(--teal),var(--gold));animation:grow 1.2s .3s both}
+h3{margin:0 0 8px;font-size:26px;color:var(--gold)}
+p,li{font-size:23px;line-height:1.4;margin:8px 0}
+ul{padding-left:20px;margin:6px 0}
+.sub{color:#bcd3ee;font-size:24px}
+.small{font-size:18px;color:#cfe0f5}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;backdrop-filter:blur(6px);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.card p,.card li{font-size:21px}
+.tilt{transition:transform .15s ease-out;transform-style:preserve-3d;will-change:transform}
+.tilt>*{transform:translateZ(18px)}
+.a{opacity:0}
+.slide.active .a{animation:in .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.09s + .35s)}
+@keyframes in{from{opacity:0;translate:0 38px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+@keyframes grow{from{width:0}to{width:110px}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+@keyframes orbit{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes counter-orbit{from{transform:rotateY(0)}to{transform:rotateY(-360deg)}}
+.num{font-family:Georgia,serif;font-size:72px;font-weight:700;color:var(--gold);line-height:1}
+.emoji{font-size:44px;display:inline-block;animation:float 3.2s ease-in-out infinite}
+.foot{position:absolute;left:64px;right:64px;bottom:14px;display:flex;justify-content:space-between;font-size:14px;color:#8fb0d8;letter-spacing:.06em}
+/* tables */
+table{border-collapse:separate;border-spacing:0 6px;width:100%}
+th{font-size:18px;text-align:left;color:var(--navy);background:var(--gold);padding:8px 12px}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td{font-size:19px;padding:12px 14px;background:var(--card);vertical-align:top;line-height:1.3}
+td:first-child{border-radius:10px 0 0 10px;font-weight:700;color:var(--gold)}td:last-child{border-radius:0 10px 10px 0}
+/* cube */
+.scene3d{width:240px;height:240px;perspective:900px;margin:auto}
+.cube{position:relative;width:240px;height:240px;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.face{position:absolute;width:240px;height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:21px;border:2px solid rgba(255,255,255,.55);border-radius:14px;color:#fff;backdrop-filter:blur(2px)}
+.face span{font-size:54px}
+/* flip */
+.flip{perspective:900px;height:340px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s}
+.flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px 18px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:linear-gradient(145deg,rgba(25,195,177,.35),rgba(15,76,117,.6));align-items:center;text-align:center}
+.flip .b{background:linear-gradient(145deg,rgba(246,185,59,.3),rgba(239,106,75,.35));transform:rotateY(180deg)}
+.flip .b p{font-size:21px}
+/* gantt */
+.gantt{display:grid;grid-template-columns:260px repeat(10,1fr);gap:6px 4px;align-items:center;perspective:900px}
+.gh{font-size:14px;text-align:center;color:#bcd3ee}
+.gl{font-size:20px;font-weight:600}
+.gb{height:46px;border-radius:9px;transform-origin:left center;transform:rotateX(0);box-shadow:0 8px 16px rgba(0,0,0,.4)}
+.slide.active .gb{animation:bar 1s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*.15s + .6s)}
+@keyframes bar{from{transform:scaleX(0) rotateX(60deg)}to{transform:scaleX(1) rotateX(0)}}
+/* 3D bars */
+.bars3d{display:flex;align-items:flex-end;gap:24px;height:350px;perspective:1000px;transform-style:preserve-3d;padding:0 10px}
+.bwrap{transform:rotateX(-12deg) rotateY(-28deg);transform-style:preserve-3d;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.box{position:relative;width:42px;transform-style:preserve-3d;height:0}
+.slide.active .box{animation:rise 1.4s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*.12s + .5s)}
+@keyframes rise{from{height:0}to{height:var(--h)}}
+.box i{position:absolute;display:block}
+.box .fr{inset:0;background:var(--c)}
+.box .rt{top:0;bottom:0;width:20px;right:-20px;background:var(--c);filter:brightness(.6);transform-origin:left;transform:skewY(-40deg) translateY(10px)}
+.box .tp{top:-20px;left:0;width:100%;height:20px;background:var(--c);filter:brightness(1.4);transform-origin:bottom;transform:skewX(-50deg) translateX(10px)}
+.blab{font-size:15px;width:74px;margin-top:26px;text-align:center;width:70px;color:#cfe0f5}
+.bval{font-size:16px;font-weight:700;color:var(--gold);margin-bottom:24px}
+/* heat */
+.heat{display:grid;grid-template-columns:repeat(3,165px);grid-template-rows:repeat(3,135px);gap:6px;transform:perspective(900px) rotateX(18deg) rotateZ(-6deg)}
+.hc{border-radius:12px;display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:center;padding:6px}
+.dot{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(0,0,0,.4);animation:float 3s ease-in-out infinite}
+/* orbit */
+.orbit{position:relative;width:600px;height:400px;margin:auto;perspective:1000px}
+.ring{position:absolute;inset:0}
+.ring-inner{position:absolute;inset:0}
+.sat{position:absolute;left:50%;top:50%;width:170px;margin:-40px 0 0 -85px}
+.sat>div{background:linear-gradient(145deg,#19c3b1,#0f4c75);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:14px;font-weight:600;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.core{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffd77a,#ef6a4b);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;color:var(--navy);font-size:17px;padding:14px;box-shadow:0 0 60px rgba(246,185,59,.7);animation:float 4s ease-in-out infinite}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1;border-radius:22px}
+.wave{animation:wv 9s linear infinite}.wave2{animation:wv 14s linear infinite reverse}
+@keyframes wv{from{transform:translateX(0)}to{transform:translateX(-640px)}}
+.cloud{animation:cl 60s linear infinite}.cloud.c2{animation-duration:90s;animation-delay:-30s}
+@keyframes cl{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
+.walker{animation:walk 38s linear infinite}.walker.w2{animation-duration:46s;animation-delay:-18s}
+@keyframes walk{from{transform:translateX(-120px)}to{transform:translateX(1400px)}}
+.bob{animation:bob .8s ease-in-out infinite;transform-box:fill-box}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.leg{transform-box:fill-box;transform-origin:top center;animation:leg .8s ease-in-out infinite alternate}.leg.l2{animation-direction:alternate-reverse}
+@keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.sunrays{transform-origin:900px 395px;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.glow{animation:gl 4s ease-in-out infinite;transform-origin:900px 395px}@keyframes gl{50%{opacity:.5;transform:scale(1.15)}}
+.shim{animation:sh 3s ease-in-out infinite}@keyframes sh{50%{opacity:.25}}
+/* donut */
+.donut circle{fill:none;stroke-width:22}
+.donut .v{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:0 600;transform:rotate(-90deg);transform-origin:center}
+.slide.active .donut .v{animation:dn 2s .6s ease-out forwards}
+@keyframes dn{to{stroke-dasharray:var(--d) 600}}
+/* nav */
+#ui{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px;color:#fff;font-size:14px}
+#ui button{background:rgba(255,255,255,.14);border:1px solid var(--line);color:#fff;border-radius:30px;padding:7px 16px;font-size:16px;cursor:pointer}
+#ui button:hover{background:var(--gold);color:var(--navy)}
+#prog{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--terra));z-index:6;transition:width .6s}
+.hint{position:fixed;top:10px;right:14px;z-index:5;font-size:12px;color:#8fb0d8}
+.tag{display:inline-block;background:rgba(255,255,255,.12);border-radius:8px;padding:2px 8px;font-size:13px;margin:2px 3px 2px 0}
+.lvl{display:inline-block;border-radius:8px;padding:2px 9px;font-weight:800;font-size:14px;color:var(--navy)}
+.alto{background:#ff7a6b}.medio{background:#ffd166}.bajo{background:#7ae0a0}
+#pres td{padding:6px 14px;font-size:18px}#ind td{padding:8px 10px}#eth p,#acc p{font-size:18px!important}#eth h3,#acc h3{font-size:21px!important}#eth .emoji,#acc .emoji{font-size:38px!important}.num{white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="prog"></div>
+<div class="hint">← → navegar · F pantalla completa · P autoplay</div>
+<div id="stage">
+
+<!-- 1 PORTADA -->
+<section class="slide" data-title="Portada">
+  <svg class="scene" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d3f"/><stop offset=".55" stop-color="#5b4b8a"/><stop offset="1" stop-color="#f08a4b"/></linearGradient>
+      <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a6fa3"/><stop offset="1" stop-color="#0a2a52"/></linearGradient>
+      <radialGradient id="sun"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#f6b93b"/></radialGradient>
+      <g id="person"><g class="bob"><circle cx="0" cy="-58" r="10" fill="#d9a074"/><path d="M-12 -64 L0 -84 L12 -64 Z" fill="#ef6a4b"/><path d="M-14 -46 L14 -46 L20 0 L-20 0 Z" fill="#19c3b1"/><path d="M-14 -46 L14 -46 L10 -36 L-10 -36Z" fill="#f6b93b"/></g><rect class="leg" x="-9" y="0" width="5" height="24" rx="2" fill="#3a2a1a"/><rect class="leg l2" x="4" y="0" width="5" height="24" rx="2" fill="#3a2a1a"/><line x1="22" y1="-30" x2="28" y2="24" stroke="#c89b5a" stroke-width="4" stroke-linecap="round"/></g>
+    </defs>
+    <rect width="1280" height="720" fill="url(#sky)"/>
+    <g class="sunrays" opacity=".35"><g stroke="#ffd77a" stroke-width="6"><line x1="900" y1="395" x2="900" y2="-200"/><line x1="900" y1="395" x2="1500" y2="395"/><line x1="900" y1="395" x2="300" y2="395"/><line x1="900" y1="395" x2="1320" y2="-25"/><line x1="900" y1="395" x2="480" y2="-25"/><line x1="900" y1="395" x2="1320" y2="815"/><line x1="900" y1="395" x2="480" y2="815"/></g></g>
+    <circle class="glow" cx="900" cy="395" r="140" fill="#ffd77a" opacity=".3"/>
+    <circle cx="900" cy="395" r="72" fill="url(#sun)"/>
+    <g class="cloud" opacity=".85"><ellipse cx="200" cy="130" rx="90" ry="26" fill="#fff" opacity=".35"/><ellipse cx="260" cy="115" rx="60" ry="24" fill="#fff" opacity=".35"/></g>
+    <g class="cloud c2" opacity=".85"><ellipse cx="500" cy="220" rx="110" ry="24" fill="#fff" opacity=".3"/><ellipse cx="570" cy="205" rx="60" ry="20" fill="#fff" opacity=".3"/></g>
+    <path d="M0 470 L120 370 L220 430 L360 320 L520 450 L640 380 L780 470 L1000 360 L1130 440 L1280 380 L1280 480 L0 480Z" fill="#35457a"/>
+    <path d="M0 490 L180 420 L320 470 L520 400 L720 480 L940 430 L1120 485 L1280 440 L1280 500 L0 500Z" fill="#1d2b55"/>
+    <rect y="470" width="1280" height="250" fill="url(#lk)"/>
+    <g class="shim" fill="#ffd77a"><ellipse cx="900" cy="500" rx="70" ry="4"/><ellipse cx="900" cy="520" rx="50" ry="3"/><ellipse cx="900" cy="545" rx="90" ry="3"/><ellipse cx="900" cy="575" rx="60" ry="3"/></g>
+    <g class="wave" fill="none" stroke="#7fd4ff" stroke-width="3" opacity=".6"><path id="w1" d="M0 560 q40 -16 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/></g>
+    <g class="wave2" fill="none" stroke="#bfeaff" stroke-width="2.5" opacity=".45"><path transform="translate(-40 0)" d="M0 620 q40 -16 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/></g>
+    <g class="wave" fill="none" stroke="#7fd4ff" stroke-width="2" opacity=".35"><path transform="translate(-20 0)" d="M0 680 q40 -16 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/></g>
+    <g class="walker"><use href="#person" x="0" y="480" transform="translate(0 0)"/></g>
+    <g class="walker w2"><use href="#person" x="0" y="500" transform="scale(.9) translate(0 50)"/></g>
+  </svg>
+  <div class="a" style="--i:0;font-size:17px;letter-spacing:.12em">UNIVERSIDAD NACIONAL DEL ALTIPLANO · PUNO</div>
+  <div class="a" style="--i:1;color:#cfe0f5;font-size:16px">Facultad de Trabajo Social · Escuela Profesional de Trabajo Social</div>
+  <h1 class="a" style="--i:2;margin-top:90px;max-width:760px">Diseño del Plan de Intervención<br><span style="color:var(--gold)">Distrito de Yunguyo</span></h1>
+  <p class="a sub" style="--i:3;max-width:640px">Bienestar, protección y participación de las personas adultas mayores</p>
+  <div class="card a" style="--i:4;position:absolute;left:64px;bottom:60px;width:560px;font-size:16px;background:rgba(11,29,63,.65)">
+    <b>Curso:</b> Bienestar Social y Trabajo Social<br><b>Docente:</b> Zuñiga Vasquez, Maria Emma<br>
+    <b>Integrantes:</b> Pinto Sanchez, Maria Fernanda · Ccori Miranda, Nery Nayely · Gomez Maquera, Melania Eva · Aza Cahuari, Greisy Lizbeth<br><b>Puno – Perú · 2026</b>
+  </div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide" data-title="Contenido">
+  <span class="chip a" style="--i:0">Contenido</span>
+  <h2 class="a" style="--i:1">Ruta del plan de intervención</h2>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);margin-top:44px;perspective:1100px">
+    <div class="card tilt a" style="--i:2;height:440px;transform:rotateY(18deg)"><div class="emoji">🔎</div><h3>Fase 1</h3><p><b>Recuperación diagnóstica</b></p><p class="small">Ámbito, necesidad, población, evidencia, factores y recursos.</p></div>
+    <div class="card tilt a" style="--i:3;height:440px;transform:rotateY(9deg)"><div class="emoji">🎯</div><h3>Fase 2</h3><p><b>Formulación de objetivos</b></p><p class="small">Objetivo general, 3 específicos, metas y resultados.</p></div>
+    <div class="card tilt a" style="--i:4;height:440px"><div class="emoji">⚖️</div><h3>Fase 3</h3><p><b>Comparación de estrategias</b></p><p class="small">Atención integral vs. participación comunitaria.</p></div>
+    <div class="card tilt a" style="--i:5;height:440px;transform:rotateY(-9deg)"><div class="emoji">🗓️</div><h3>Fase 4</h3><p><b>Plan de acción</b></p><p class="small">6 líneas, actividades, productos, plazos y recursos.</p></div>
+    <div class="card tilt a" style="--i:6;height:440px;transform:rotateY(-18deg)"><div class="emoji">📊</div><h3>Fase 5</h3><p><b>Seguimiento</b></p><p class="small">Indicadores, presupuesto, riesgos, ética, accesibilidad y validación.</p></div>
+  </div>
+</section>
+
+<!-- 3 AMBITO -->
+<section class="slide" data-title="Distrito y ámbito">
+  <span class="chip a" style="--i:0">Fase 1 · Recuperación diagnóstica</span>
+  <h2 class="a" style="--i:1">Distrito y ámbito específico</h2>
+  <div class="grid g2" style="margin-top:18px;grid-template-columns:1.1fr .9fr">
+    <div>
+      <div class="card a" style="--i:2"><h3>📍 Distrito</h3><p>Yunguyo, provincia de Yunguyo, departamento de Puno: extremo suroriental del altiplano, cerca del lago Titicaca y la frontera con Bolivia (paso de Kasani), a <b>3 839 m s. n. m.</b></p></div>
+      <div class="card a" style="--i:3;margin-top:16px"><h3>🧓 Ámbito específico</h3><p>Todo el territorio del distrito (zonas urbana y rural), profundizando en el sector de <b>personas adultas mayores</b> (60 años a más, Ley N.º 30490).</p></div>
+    </div>
+    <div class="card a" style="--i:4;display:flex;align-items:center;justify-content:center;overflow:hidden">
+      <svg viewBox="0 0 400 330" width="100%">
+        <defs><radialGradient id="pg"><stop offset="0" stop-color="#ffd77a"/><stop offset="1" stop-color="#ef6a4b"/></radialGradient></defs>
+        <path d="M30 60 Q120 20 200 55 T370 70 L360 150 Q300 190 280 250 T180 300 Q90 280 50 220 Z" fill="rgba(25,195,177,.25)" stroke="#19c3b1" stroke-width="3"/>
+        <path d="M70 120 Q150 90 230 130 T330 160" fill="none" stroke="#7fd4ff" stroke-width="3" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="3s" repeatCount="indefinite"/></path>
+        <circle cx="215" cy="175" r="18" fill="url(#pg)"><animate attributeName="r" values="14;26;14" dur="2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="215" cy="175" r="9" fill="#fff"/>
+        <text x="236" y="168" fill="#fff" font-size="20" font-weight="700">Yunguyo</text>
+        <text x="60" y="95" fill="#bfeaff" font-size="16">Lago Titicaca</text>
+        <text x="270" y="288" fill="#ffd77a" font-size="16">Bolivia · Kasani →</text>
+        <circle r="5" fill="#fff"><animateMotion dur="6s" repeatCount="indefinite" path="M70 120 Q150 90 230 130 T330 160"/></circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 4 NECESIDAD -->
+<section class="slide" data-title="Necesidad priorizada">
+  <span class="chip a" style="--i:0">Fase 1 · Recuperación diagnóstica</span>
+  <h2 class="a" style="--i:1">Necesidad priorizada</h2>
+  <div class="card a" style="--i:2;margin-top:20px;font-size:22px;border-left:6px solid var(--terra)"><p style="font-size:24px;line-height:1.45">Debilitamiento de las <b style="color:var(--gold)">redes de apoyo familiar y comunitario</b> y <b style="color:var(--gold)">desprotección integral</b> de las personas adultas mayores del distrito de Yunguyo.</p></div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card tilt a" style="--i:3;text-align:center"><div class="emoji">🫂</div><h3>Soledad</h3><p>Hogares unipersonales y menor cuidado cotidiano.</p></div>
+    <div class="card tilt a" style="--i:4;text-align:center"><div class="emoji">💰</div><h3>Vulnerabilidad económica</h3><p>Alta informalidad y poco acceso a pensiones contributivas.</p></div>
+    <div class="card tilt a" style="--i:5;text-align:center"><div class="emoji">🏥</div><h3>Acceso limitado</h3><p>Servicios de salud y protección social lejanos o poco conocidos.</p></div>
+  </div>
+</section>
+
+<!-- 5 POBLACION -->
+<section class="slide" data-title="Población afectada">
+  <span class="chip a" style="--i:0">Fase 1 · Recuperación diagnóstica</span>
+  <h2 class="a" style="--i:1">Población afectada</h2>
+  <div class="grid" style="grid-template-columns:300px 1fr;margin-top:14px;align-items:center">
+    <div class="a" style="--i:2;text-align:center;position:relative">
+      <svg class="donut" viewBox="0 0 220 220" width="280"><circle cx="110" cy="110" r="85" stroke="rgba(255,255,255,.15)"/><circle class="v" cx="110" cy="110" r="85" style="--d:72"/></svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" data-count="13.5" data-dec="1" data-suf="%">0%</span><span class="small">65 años a más</span></div>
+    </div>
+    <div>
+      <div class="grid g2">
+        <div class="card a" style="--i:3;text-align:center"><span class="num" data-count="3343">0</span><p>personas de 65 años a más</p></div>
+        <div class="card a" style="--i:4;text-align:center"><span class="num" data-count="24515">0</span><p>habitantes del distrito (Censo 2017)</p></div>
+      </div>
+      <div class="card a" style="--i:5;margin-top:16px"><p>Personas adultas mayores de zonas <b>urbana y rural</b>, con especial vulnerabilidad en <b>mujeres mayores rurales</b>, personas que <b>viven solas</b> o con alguna <b>discapacidad</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 EVIDENCIA -->
+<section class="slide" data-title="Evidencia">
+  <span class="chip a" style="--i:0">Fase 1 · Recuperación diagnóstica</span>
+  <h2 class="a" style="--i:1">Evidencia del diagnóstico</h2>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card tilt a" style="--i:2"><h3>👥 Demográfica</h3><p>13,5 % de la población distrital tiene 65 años a más (INEI, 2018). En Puno hay casi <b>88 adultos mayores por cada 100 menores de 15 años</b> (Perú21, 2026).</p></div>
+    <div class="card tilt a" style="--i:3"><h3>💸 Pobreza y protección</h3><p>Pobreza monetaria distrital entre <b>33,3 % y 57,0 %</b> (INEI, 2020) e informalidad laboral regional de <b>90,5 %</b> (PUCP, 2022): limita las pensiones contributivas.</p></div>
+    <div class="card tilt a" style="--i:4"><h3>📖 Educación y barreras</h3><p>Analfabetismo provincial: <b>19,7 %</b> (2017) y <b>15,2 %</b> (2025), el más alto de Puno. En adultas mayores rurales llega a <b>54,0 %</b> a nivel nacional (INEI, 2025).</p></div>
+    <div class="card tilt a" style="--i:5"><h3>♿ Discapacidad</h3><p><b>16,0 %</b> de la población provincial presenta alguna limitación permanente (INEI, 2018).</p></div>
+  </div>
+</section>
+
+<!-- 7 FACTORES -->
+<section class="slide" data-title="Factores asociados">
+  <span class="chip a" style="--i:0">Fase 1 · Recuperación diagnóstica</span>
+  <h2 class="a" style="--i:1">Factores asociados <span class="small">(toca o pasa el cursor para girar)</span></h2>
+  <div class="grid g4" style="margin-top:34px">
+    <div class="flip a" style="--i:2"><div class="in"><div class="f"><div class="emoji">🧳</div><h3>Migración</h3></div><div class="b"><p>Hijos y familiares viajan a Puno, Juliaca, Arequipa, Lima o Bolivia: hogares unipersonales y menos cuidado.</p></div></div></div>
+    <div class="flip a" style="--i:3"><div class="in"><div class="f"><div class="emoji">🛣️</div><h3>Geografía y transporte</h3></div><div class="b"><p>Distancias y vías rurales que encarecen el traslado y retrasan la atención médica.</p></div></div></div>
+    <div class="flip a" style="--i:4"><div class="in"><div class="f"><div class="emoji">🗣️</div><h3>Idioma y educación</h3></div><div class="b"><p>Predominio del aimara y alto analfabetismo dificultan trámites e información sobre derechos.</p></div></div></div>
+    <div class="flip a" style="--i:5"><div class="in"><div class="f"><div class="emoji">🧠</div><h3>Límites institucionales</h3></div><div class="b"><p>Escasez de especialistas en salud mental y gerontología con pertinencia cultural y en aimara.</p></div></div></div>
+  </div>
+</section>
+
+<!-- 8 RECURSOS -->
+<section class="slide" data-title="Recursos y activos">
+  <span class="chip a" style="--i:0">Fase 1 · Recuperación diagnóstica</span>
+  <h2 class="a" style="--i:1">Recursos y activos del territorio</h2>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card tilt a" style="--i:2"><h3>🌾 Culturales y comunitarios</h3><ul><li><b>Ayni</b> y <b>minka</b>: reciprocidad y apoyo mutuo</li><li>Identidad aimara</li><li>Saberes locales y medicina tradicional</li></ul></div>
+    <div class="card tilt a" style="--i:3"><h3>🤝 Organización social</h3><ul><li>Juntas vecinales</li><li>Autoridades comunales y tenientes gobernadores</li><li>Comités de Vaso de Leche</li><li>Comedores populares</li></ul></div>
+    <div class="card tilt a" style="--i:4"><h3>🏛️ Instituciones y programas</h3><ul style="font-size:16px"><li>Municipalidad Provincial (Desarrollo Social, DEMUNA, OMAPED)</li><li>Hospital de Apoyo II-1 Yunguyo</li><li>Centro de Salud Mental Comunitario San Francisco de Borja</li><li>Pensión 65 (MIDIS) · CEM · EsSalud · MCLCP</li></ul></div>
+  </div>
+</section>
+
+<!-- 9 PENDIENTE -->
+<section class="slide" data-title="Información pendiente">
+  <span class="chip a" style="--i:0">Fase 1 · Recuperación diagnóstica</span>
+  <h2 class="a" style="--i:1">Información pendiente por levantar</h2>
+  <div class="grid g3" id="pend" style="margin-top:18px"></div>
+</section>
+
+<!-- 10 OBJETIVO GENERAL -->
+<section class="slide" data-title="Objetivo general">
+  <span class="chip a" style="--i:0">Fase 2 · Formulación de objetivos</span>
+  <h2 class="a" style="--i:1">Objetivo general</h2>
+  <div class="grid" style="grid-template-columns:1.15fr .85fr;margin-top:10px;align-items:center">
+    <div>
+      <div class="card a" style="--i:2;border-left:6px solid var(--gold)"><p style="font-size:22px;line-height:1.5">Mejorar el <b style="color:var(--gold)">bienestar y la calidad de vida</b> de las personas adultas mayores de Yunguyo, <b>reduciendo su soledad y desprotección</b> mediante:</p></div>
+      <div class="grid g3" style="margin-top:16px">
+        <div class="card a" style="--i:3;text-align:center"><div class="emoji" style="font-size:46px">🫂</div><p><b>Redes de apoyo</b> fortalecidas</p></div>
+        <div class="card a" style="--i:4;text-align:center"><div class="emoji" style="font-size:46px">🏥</div><p><b>Acceso</b> a salud y protección social</p></div>
+        <div class="card a" style="--i:5;text-align:center"><div class="emoji" style="font-size:46px">🎶</div><p><b>Participación</b> en la comunidad</p></div>
+      </div>
+    </div>
+    <div class="a" style="--i:4"><div class="scene3d"><div class="cube">
+      <div class="face" style="transform:translateZ(120px);background:rgba(25,195,177,.55)"><span>🏥</span>Salud</div>
+      <div class="face" style="transform:rotateY(90deg) translateZ(120px);background:rgba(246,185,59,.55);color:#0b1d3f"><span>🪪</span>Protección</div>
+      <div class="face" style="transform:rotateY(180deg) translateZ(120px);background:rgba(239,106,75,.55)"><span>🎶</span>Participación</div>
+      <div class="face" style="transform:rotateY(-90deg) translateZ(120px);background:rgba(127,212,255,.45)"><span>🫂</span>Familia</div>
+      <div class="face" style="transform:rotateX(90deg) translateZ(120px);background:rgba(160,120,255,.5)"><span>🤝</span>Redes</div>
+      <div class="face" style="transform:rotateX(-90deg) translateZ(120px);background:rgba(90,200,120,.5)"><span>⚖️</span>Derechos</div>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- 11-13 OBJETIVOS ESPECIFICOS -->
+<section class="slide" data-title="Objetivo específico 1">
+  <span class="chip a" style="--i:0">Fase 2 · Objetivo específico 1</span>
+  <h2 class="a" style="--i:1">Fortalecer las redes familiares y comunitarias</h2>
+  <p class="sub a" style="--i:2">Que quienes hoy están solas o con poco acompañamiento cuenten con compañía y cuidado.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:12px">
+    <div class="card tilt a" style="--i:3"><h3>🔄 Cambio que se busca</h3><p>De personas mayores solas o sin apoyo → a personas con una <b>red de apoyo identificada</b>.</p></div>
+    <div class="card tilt a" style="--i:4;text-align:center"><h3>🎯 Meta</h3><span class="num" data-count="50" data-suf="%">0%</span><p>de adultos mayores en soledad o desprotección con red de apoyo definida al terminar.</p><p class="small">Se ajustará con el registro participativo y la línea de base.</p></div>
+    <div class="card tilt a" style="--i:5"><h3>✅ Resultados esperados</h3><ul><li>Registro participativo de personas en soledad</li><li>Redes vecinales con voluntarios y autoridades</li><li>Familias más conscientes de su rol de cuidado</li></ul></div>
+  </div>
+</section>
+<section class="slide" data-title="Objetivo específico 2">
+  <span class="chip a" style="--i:0">Fase 2 · Objetivo específico 2</span>
+  <h2 class="a" style="--i:1">Mejorar el acceso a salud y protección social</h2>
+  <p class="sub a" style="--i:2">Atención respetuosa de su idioma y su cultura.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:12px">
+    <div class="card tilt a" style="--i:3"><h3>🔄 Cambio que se busca</h3><p>De acceso limitado, tardío o desinformado → a personas <b>vinculadas a los servicios y programas</b> que les corresponden.</p></div>
+    <div class="card tilt a" style="--i:4;text-align:center"><h3>🎯 Meta</h3><span class="num" data-count="70" data-suf="%">0%</span><p>con control de salud realizado y, entre quienes cumplen requisitos, con trámite de Pensión 65 o seguro iniciado.</p><p class="small">Se ajustará con datos de cobertura de la Red de Salud y Pensión 65.</p></div>
+    <div class="card tilt a" style="--i:5"><h3>✅ Resultados esperados</h3><ul><li>Personas orientadas sobre derechos y trámites</li><li>Rutas de derivación articuladas</li><li>Atención intercultural en aimara o castellano</li></ul></div>
+  </div>
+</section>
+<section class="slide" data-title="Objetivo específico 3">
+  <span class="chip a" style="--i:0">Fase 2 · Objetivo específico 3</span>
+  <h2 class="a" style="--i:1">Promover participación y reconocer sus saberes</h2>
+  <p class="sub a" style="--i:2">Que conozcan sus derechos y los servicios disponibles.</p>
+  <div class="grid" style="grid-template-columns:1fr 1.15fr 1fr;margin-top:12px">
+    <div class="card tilt a" style="--i:3"><h3>🔄 Cambio que se busca</h3><p>De poca visibilidad y participación → a personas mayores que <b>participan y son reconocidas</b> en su comunidad.</p></div>
+    <div class="card tilt a" style="--i:4;text-align:center"><h3>🎯 Metas</h3><div style="display:flex;gap:14px;justify-content:center"><div><span class="num" data-count="40" data-suf="%">0%</span><p class="small">asiste a la mayoría de espacios</p></div><div><span class="num" data-count="60" data-suf="%">0%</span><p class="small">menciona 2 servicios o derechos</p></div></div><p class="small">La asistencia es menor por movilidad y distancia.</p></div>
+    <div class="card tilt a" style="--i:5"><h3>✅ Resultados esperados</h3><ul><li>Encuentros de saberes entre generaciones (ayni, minka, medicina tradicional)</li><li>Material sencillo en aimara y castellano</li><li>Voz en espacios locales, si lo desean</li></ul></div>
+  </div>
+</section>
+
+<!-- 14 ESTRATEGIAS -->
+<section class="slide" data-title="Estrategias">
+  <span class="chip a" style="--i:0">Fase 3 · Comparación de estrategias</span>
+  <h2 class="a" style="--i:1">Dos alternativas de intervención</h2>
+  <div class="grid g2" style="margin-top:16px;perspective:1200px">
+    <div class="card tilt a" style="--i:2;transform:rotateY(8deg);border-top:6px solid var(--teal)"><div class="emoji">🩺</div><h3>Estrategia 1 · Atención y acompañamiento integral</h3><p>Orientación, acompañamiento y atención social según salud, economía, condiciones familiares y acceso a servicios.</p><ul><li>Jornadas de orientación en salud</li><li>Identificación de necesidades sociales</li><li>Visitas domiciliarias y coordinación local</li></ul><p class="small"><b>Aporte:</b> mejor atención, bienestar y acceso a servicios.</p></div>
+    <div class="card tilt a" style="--i:3;transform:rotateY(-8deg);border-top:6px solid var(--terra)"><div class="emoji">🎶</div><h3>Estrategia 2 · Participación e integración comunitaria</h3><p>Participación activa mediante actividades recreativas, culturales, educativas y de integración social.</p><ul><li>Encuentros comunitarios y talleres</li><li>Actividad física adecuada</li><li>Intercambio de experiencias y vínculos familiares</li></ul><p class="small"><b>Aporte:</b> relaciones sociales, saberes recuperados e integración.</p></div>
+  </div>
+</section>
+
+<!-- 15-16 COMPARACION -->
+<section class="slide" data-title="Comparación (1/2)">
+  <span class="chip a" style="--i:0">Fase 3 · Criterios de comparación (1/2)</span>
+  <h2 class="a" style="--i:1">Comparación de estrategias</h2>
+  <table class="a" style="--i:2;margin-top:8px"><tr><th style="width:17%">Criterio</th><th>E1 · Atención y acompañamiento integral</th><th>E2 · Participación e integración comunitaria</th></tr>
+  <tr><td>Objetivo</td><td>Atender necesidades sociales y orientar para mejorar el bienestar.</td><td>Fortalecer participación y relaciones sociales en la comunidad.</td></tr>
+  <tr><td>Pertinencia</td><td>Salud, orientación y acompañamiento social.</td><td>Integración, participación y prevención del aislamiento.</td></tr>
+  <tr><td>Participación</td><td>Adultos mayores, familiares y profesionales de atención social.</td><td>Adultos mayores, familias y miembros de la comunidad.</td></tr>
+  <tr><td>Recursos</td><td>Profesionales, material informativo, espacios y coordinación institucional.</td><td>Espacios comunitarios, materiales para talleres y facilitadores.</td></tr>
+  <tr><td>Riesgos</td><td>Limitación de recursos, dificultades de acceso y disponibilidad de servicios.</td><td>Poca asistencia, dificultades de movilidad y falta de tiempo.</td></tr></table>
+</section>
+<section class="slide" data-title="Comparación (2/2)">
+  <span class="chip a" style="--i:0">Fase 3 · Criterios de comparación (2/2)</span>
+  <h2 class="a" style="--i:1">Comparación de estrategias</h2>
+  <table class="a" style="--i:2;margin-top:8px"><tr><th style="width:17%">Criterio</th><th>E1 · Atención y acompañamiento integral</th><th>E2 · Participación e integración comunitaria</th></tr>
+  <tr><td>Aporte esperado</td><td>Mejor orientación, acompañamiento y acceso a servicios de apoyo.</td><td>Integración social, participación y vínculos comunitarios.</td></tr>
+  <tr><td>Beneficiarios</td><td>Mayores que necesitan orientación, acompañamiento y atención social.</td><td>Mayores que necesitan fortalecer relaciones y participación.</td></tr>
+  <tr><td>Viabilidad</td><td>Requiere coordinación institucional y profesionales disponibles.</td><td>Actividades comunitarias y coordinación con organizaciones locales.</td></tr>
+  <tr><td>Enfoque cultural</td><td>Considera costumbres y necesidades particulares de Yunguyo.</td><td>Respeta la identidad cultural y las tradiciones.</td></tr>
+  <tr><td>Sostenibilidad</td><td>Continuidad del acompañamiento y coordinación con servicios locales.</td><td>Mantener espacios de encuentro y participación en el tiempo.</td></tr></table>
+  <p class="small a" style="--i:3;margin-top:12px">💡 El plan de acción combina ambas: acompañamiento y acceso a servicios + participación comunitaria.</p>
+</section>
+
+<!-- 17 CRONOGRAMA -->
+<section class="slide" data-title="Cronograma">
+  <span class="chip a" style="--i:0">Fase 4 · Plan de acción</span>
+  <h2 class="a" style="--i:1">Cronograma de 10 meses</h2>
+  <div class="gantt" id="gantt" style="margin-top:22px"></div>
+</section>
+
+<!-- 18-19 PLAN -->
+<section class="slide" data-title="Plan de acción 1-3"><span class="chip a" style="--i:0">Fase 4 · Plan de acción (1/2)</span><div class="grid g3" id="plan1" style="margin-top:12px"></div></section>
+<section class="slide" data-title="Plan de acción 4-6"><span class="chip a" style="--i:0">Fase 4 · Plan de acción (2/2)</span><div class="grid g3" id="plan2" style="margin-top:12px"></div></section>
+
+<!-- 20 INDICADORES -->
+<section class="slide" data-title="Indicadores">
+  <span class="chip a" style="--i:0">Fase 5 · Seguimiento</span>
+  <h2 class="a" style="--i:1">Matriz de indicadores</h2>
+  <table class="a" style="--i:2;margin-top:2px" id="ind"><tr><th>Línea</th><th>Indicador</th><th>Línea base</th><th>Meta</th><th>Fuente</th><th>Frecuencia</th></tr></table>
+</section>
+
+<!-- 21 PRESUPUESTO -->
+<section class="slide" data-title="Presupuesto">
+  <span class="chip a" style="--i:0">Fase 5 · Presupuesto preliminar</span>
+  <h2 class="a" style="--i:1">Presupuesto preliminar</h2>
+  <div class="grid" style="grid-template-columns:1.25fr .75fr;margin-top:10px;align-items:end">
+    <div class="a" style="--i:2"><div class="bars3d" id="bars"></div></div>
+    <div>
+      <div class="card a" style="--i:3;text-align:center"><p class="small">TOTAL</p><span class="num" style="font-size:56px" data-count="4725" data-pre="S/ ">S/ 0</span><p class="small">9 rubros · 10 meses</p></div>
+      <div class="card a" style="--i:4;margin-top:14px"><p class="small">Mayor rubro: <b>Refrigerios</b> S/ 1 500 (31,7 %). Luego <b>Material de talleres</b> S/ 1 000.</p><p class="small">Imprevistos aprox. 5 %.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 PRESUPUESTO DETALLE -->
+<section class="slide" data-title="Detalle presupuesto">
+  <span class="chip a" style="--i:0">Fase 5 · Presupuesto preliminar</span>
+  <h2 class="a" style="--i:1">Detalle por rubro</h2>
+  <table class="a" style="--i:2" id="pres"><tr><th>N.º</th><th>Rubro</th><th>Unidad</th><th>Cant.</th><th>Costo unit.</th><th>Total</th></tr></table>
+</section>
+
+<!-- 23 MAPA DE RIESGOS -->
+<section class="slide" data-title="Mapa de riesgos">
+  <span class="chip a" style="--i:0">Fase 5 · Matriz de riesgos</span>
+  <h2 class="a" style="--i:1">Mapa de calor: 13 riesgos</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:center;margin-top:6px">
+    <div class="a" style="--i:2;display:flex;justify-content:center;align-items:center;gap:10px;padding-top:20px">
+      <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;color:#bcd3ee">PROBABILIDAD → alta</div>
+      <div><div class="heat" id="heat"></div><div class="small" style="text-align:center;margin-top:34px">IMPACTO → alto</div></div>
+    </div>
+    <div>
+      <div class="card a" style="--i:3"><p class="small">Nivel = probabilidad (1-3) × impacto (1-3)</p><p><span class="lvl bajo">Bajo 1-2</span> <span class="lvl medio">Medio 3-4</span> <span class="lvl alto">Alto 6-9</span></p></div>
+      <div class="card a" style="--i:4;margin-top:14px"><p><b>6 riesgos de nivel alto</b> (atender primero): N.º 1, 2, 4, 7, 8 y 10.</p><p class="small">Los responsables son propuestas pendientes de coordinación, no compromisos institucionales confirmados.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 RIESGOS ALTOS -->
+<section class="slide" data-title="Riesgos altos">
+  <span class="chip a" style="--i:0">Fase 5 · Riesgos de nivel alto</span>
+  <h2 class="a" style="--i:1">Riesgos altos y cómo prevenirlos</h2>
+  <div class="grid g3" id="rh" style="margin-top:8px;gap:12px"></div>
+</section>
+
+<!-- 25 RIESGOS MEDIOS -->
+<section class="slide" data-title="Riesgos medios y bajos">
+  <span class="chip a" style="--i:0">Fase 5 · Riesgos medios y bajos</span>
+  <h2 class="a" style="--i:1">Otros riesgos y su respuesta</h2>
+  <div class="grid g3" id="rm" style="margin-top:8px;gap:12px"></div>
+  <p class="small a" style="--i:9;margin-top:12px">🔁 La matriz se revisa una vez al mes, junto con las reuniones de la mesa técnica y del equipo.</p>
+</section>
+
+<!-- 26 ETICA -->
+<section class="slide" data-title="Medidas éticas">
+  <span class="chip a" style="--i:0">Fase 5 · Medidas éticas</span>
+  <h2 class="a" style="--i:1">Medidas éticas</h2>
+  <div class="grid g3" id="eth" style="margin-top:16px"></div>
+</section>
+
+<!-- 27 ACCESIBILIDAD -->
+<section class="slide" data-title="Accesibilidad">
+  <span class="chip a" style="--i:0">Fase 5 · Medidas de accesibilidad</span>
+  <h2 class="a" style="--i:1">Medidas de accesibilidad</h2>
+  <div class="grid g3" id="acc" style="margin-top:16px"></div>
+</section>
+
+<!-- 28 VALIDACION -->
+<section class="slide" data-title="Validación">
+  <span class="chip a" style="--i:0">Validación con actores locales</span>
+  <h2 class="a" style="--i:1">Validación participativa</h2>
+  <div class="grid" style="grid-template-columns:1.1fr .9fr;align-items:center">
+    <div class="orbit a" style="--i:2"><div class="ring"><div class="ring-inner" id="orb"></div></div><div class="core">Plan de intervención</div></div>
+    <div>
+      <div class="card a" style="--i:3"><h3>Mecanismos</h3><ul><li><b>Reuniones participativas:</b> presentar estrategias y recoger opiniones</li><li><b>Entrevistas breves:</b> necesidades y expectativas</li><li><b>Revisión de la propuesta:</b> ajustar actividades, recursos y responsables</li></ul></div>
+      <div class="card a" style="--i:4;margin-top:14px"><h3>Resultado esperado</h3><p class="small">Recomendaciones que mejoren la pertinencia del plan para Yunguyo y fomenten la participación de mayores y actores locales.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 29 CIERRE -->
+<section class="slide" data-title="Cierre">
+  <svg class="scene" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><rect width="1280" height="720" fill="url(#sky)"/><circle class="glow" cx="900" cy="395" r="140" fill="#ffd77a" opacity=".3"/><circle cx="900" cy="395" r="72" fill="url(#sun)"/><path d="M0 470 L120 370 L220 430 L360 320 L520 450 L640 380 L780 470 L1000 360 L1130 440 L1280 380 L1280 480 L0 480Z" fill="#35457a"/><rect y="470" width="1280" height="250" fill="url(#lk)"/><g class="wave" fill="none" stroke="#7fd4ff" stroke-width="3" opacity=".6"><path d="M0 560 q40 -16 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/></g><g class="walker"><use href="#person" x="0" y="500"/></g></svg>
+  <div style="margin-top:110px;text-align:center">
+    <h1 class="a" style="--i:0">Yunguyo cuida a sus mayores</h1>
+    <p class="sub a" style="--i:1;max-width:760px;margin:auto">Redes de apoyo, acceso a servicios y participación: un plan construido <b style="color:var(--gold)">con</b> las personas adultas mayores, respetando el aimara, el ayni y la minka.</p>
+    <p class="a" style="--i:2;margin-top:34px;font-size:30px;font-family:Georgia,serif;color:var(--gold)">¡Gracias!</p>
+    <p class="small a" style="--i:3">Pinto · Ccori · Gomez · Aza — Trabajo Social, UNA Puno 2026</p>
+  </div>
+</section>
+</div>
+
+<div id="ui"><button id="prev">◀</button><span id="cnt">1 / 1</span><button id="next">▶</button><button id="fs">⛶</button><button id="auto">▶ Auto</button></div>
+
+<script>
+/* ---------- datos ---------- */
+const $=s=>document.querySelector(s);
+const pend=[["📊","Cifra exacta de 60+ por sexo y zona (Censo 2025)"],["🏠","N.º de mayores que viven solos y su red de cuidadores"],["🧾","Cobertura actualizada de Pensión 65, SIS y EsSalud"],["🏢","Existencia y estado de un CIAM o asociaciones de adultos mayores"],["🩺","Morbilidad, salud mental y denuncias de maltrato o abandono (CEM / PNP)"],["🗣️","Percepciones y prioridades de las propias personas mayores"]];
+$('#pend').innerHTML=pend.map((p,i)=>`<div class="card tilt a" style="--i:${i+2}"><div class="emoji">${p[0]}</div><p>${p[1]}</p></div>`).join('');
+
+const plan=[
+{n:1,t:"Acceso a salud física y mental",e:"Campañas de salud y atención itinerante con la Red de Salud, priorizando comunidades alejadas.",a:["Coordinar fechas y lugares con Red de Salud, Hospital y Centro de Salud Mental","Campañas de control preventivo y orientación en salud mental (aimara y castellano)","Charlas de autocuidado y alimentación"],p:"2 campañas ejecutadas; registro de mayores atendidos y derivados",r:"Red de Salud; Hospital de Apoyo; CSMC; estudiantes de Trabajo Social",m:"Meses 1 a 4",rec:"Personal de salud, material bilingüe, movilidad, refrigerios, fichas"},
+{n:2,t:"Protección social (Pensión 65 y seguro)",e:"Identificación, orientación y derivación de casos a programas sociales.",a:["Identificar mayores sin pensión ni seguro (visitas y fichas)","Orientar sobre requisitos de Pensión 65 y SIS/EsSalud","Derivar y dar seguimiento ante programa y Municipalidad"],p:"Padrón de mayores identificados; casos orientados y derivados con seguimiento",r:"Gerencia de Desarrollo Social; Pensión 65; trabajadores sociales",m:"Meses 2 a 5",rec:"Fichas de caso, movilidad, útiles, traductor aimara"},
+{n:3,t:"Participación y saberes",e:"Espacios recreativos, culturales e intergeneracionales que valoren el ayni, la minka y los saberes tradicionales.",a:["Conformar un grupo o club voluntario","6 talleres (artesanía, música, memoria local)","Encuentros «Saberes de nuestros mayores» con jóvenes y escolares"],p:"Grupo conformado; 6 talleres y 2 encuentros intergeneracionales",r:"Municipalidad; juntas vecinales; Vaso de Leche y comedores; mayores líderes",m:"Meses 3 a 8",rec:"Local comunal o municipal, materiales, refrigerios, facilitadores"},
+{n:4,t:"Apoyo familiar y redes de cuidado",e:"Sensibilización a familias y cuidadores, y red vecinal de cuidado con jóvenes voluntarios.",a:["4 talleres con familias y cuidadores (respeto, compañía, cuidado)","Conformar y capacitar red de jóvenes voluntarios","Visitas domiciliarias de compañía a quienes viven solos"],p:"4 talleres; red de voluntarios capacitada; fichas de visitas",r:"Estudiantes y docente; instituciones educativas; juntas vecinales",m:"Meses 4 a 9",rec:"Material educativo, capacitadores, movilidad, credenciales, refrigerios"},
+{n:5,t:"Coordinación interinstitucional",e:"Mesa técnica interinstitucional para la atención integral del adulto mayor.",a:["Convocar a Municipalidad, Red de Salud, Pensión 65, CEM, DEMUNA y organizaciones","Plan de trabajo conjunto y acuerdos","Reuniones periódicas de seguimiento"],p:"Mesa técnica conformada; plan de trabajo y actas",r:"Municipalidad Provincial; Desarrollo Social; Red de Salud; MCLCP",m:"Meses 1 a 10 (mensual)",rec:"Sala de reuniones, convocatorias, actas, material de oficina"},
+{n:6,t:"Derechos y prevención del maltrato",e:"Sensibilización sobre buen trato y difusión de rutas de atención ante violencia.",a:["Material bilingüe (aimara y castellano) sobre derechos y buen trato","3 charlas en comunidades, mercados y centros de salud","Difundir rutas del CEM, la DEMUNA y la comisaría"],p:"Material distribuido; 3 charlas; rutas de atención difundidas",r:"CEM; DEMUNA; Comisaría PNP; estudiantes",m:"Meses 5 a 10",rec:"Impresiones, equipo de sonido, movilidad, refrigerios"}];
+const col=["#19c3b1","#f6b93b","#ef6a4b","#7fd4ff","#a98bff","#5fd38d"];
+function planCard(o,i,k){return `<div class="card tilt a" style="--i:${i+1};padding:12px 15px;border-top:5px solid ${col[k]}"><h3 style="font-size:20px;margin:0 0 4px">${o.n}. ${o.t}</h3><p style="font-size:16.5px;margin:3px 0;color:#bcd3ee"><b>Estrategia:</b> ${o.e}</p><ul style="margin:2px 0;padding-left:16px">${o.a.map(x=>`<li style="font-size:16.5px;margin:1px 0">${x}</li>`).join('')}</ul><p style="font-size:16.5px;margin:3px 0"><b>Producto:</b> ${o.p}</p><p style="font-size:16.5px;margin:3px 0"><b>Responsable:</b> ${o.r}</p><p style="font-size:16.5px;margin:3px 0"><b>Plazo:</b> <span class="tag">${o.m}</span></p><p style="font-size:16.5px;margin:3px 0"><b>Recursos:</b> ${o.rec}</p></div>`}
+$('#plan1').innerHTML=plan.slice(0,3).map((o,i)=>planCard(o,i,i)).join('');
+$('#plan2').innerHTML=plan.slice(3).map((o,i)=>planCard(o,i,i+3)).join('');
+
+const gs=[["Salud",1,4],["Protección social",2,5],["Participación y saberes",3,8],["Apoyo familiar y redes",4,9],["Mesa técnica",1,10],["Derechos y buen trato",5,10]];
+let g='<div></div>'+[1,2,3,4,5,6,7,8,9,10].map(m=>`<div class="gh">M${m}</div>`).join('');
+gs.forEach((r,i)=>{g+=`<div class="gl a" style="--i:${i+2}">${i+1}. ${r[0]}</div>`;for(let m=1;m<=10;m++){if(m==r[1]){g+=`<div class="gb" style="--i:${i};grid-column:span ${r[2]-r[1]+1};background:linear-gradient(90deg,${col[i]},#ffffffaa)"></div>`;m=r[2]}else g+='<div></div>'}});
+$('#gantt').innerHTML=g;
+
+const ind=[["1 Salud","% de mayores atendidos en campañas / convocados","Por levantar","80 %","Registros de atención; informe de Red de Salud","Cierre de cada campaña"],["2 Protección","% de casos orientados con trámite iniciado o concluido (Pensión 65 / seguro)","Por levantar","70 %","Fichas de caso; reporte Pensión 65 y Municipalidad","Mensual"],["3 Participación","N.º de mayores con asistencia a 4 o más sesiones","Por levantar","30 personas","Listas de asistencia; fotos; actas","Por taller"],["4 Apoyo familiar","N.º de familias capacitadas y mayores con visitas de compañía","Por levantar","40 familias · 20 mayores","Listas; fichas de visita","Mensual"],["5 Coordinación","N.º de reuniones de mesa técnica y % de acuerdos cumplidos","0 reuniones","10 reuniones · 80 %","Actas y plan de trabajo","Mensual"],["6 Derechos","% de participantes que identifican derechos y rutas tras las charlas","Por levantar","75 %","Cuestionario antes y después","Por charla"]];
+$('#ind').insertAdjacentHTML('beforeend',ind.map(r=>`<tr>${r.map(c=>`<td style="font-size:16px">${c}</td>`).join('')}</tr>`).join(''));
+
+const pr=[["Movilidad","Viaje",4,50],["Material informativo","Unidad",400,1.5],["Material de talleres","Taller",10,100],["Refrigerios","Persona",300,5],["Impresiones y fichas","Juego",150,2],["Identificación voluntarios","Unidad",15,25],["Apoyo de traducción","Jornada",6,60],["Equipo de sonido","Día",3,80],["Imprevistos","Global",1,150]];
+const f=n=>'S/ '+n.toLocaleString('es-PE',{minimumFractionDigits:2});
+$('#pres').insertAdjacentHTML('beforeend',pr.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${f(r[3])}</td><td>${f(r[2]*r[3])}</td></tr>`).join('')+`<tr><td></td><td colspan="4" style="text-align:right;font-weight:700">TOTAL</td><td style="color:var(--gold);font-weight:800">${f(pr.reduce((s,r)=>s+r[2]*r[3],0))}</td></tr>`);
+$('#bars').innerHTML=pr.map((r,i)=>{const t=r[2]*r[3];const h=Math.max(16,t/1500*195);return `<div class="bwrap"><div class="bval">${t}</div><div class="box" style="--i:${i};--h:${h}px;--c:${col[i%6]}"><i class="fr"></i><i class="rt"></i><i class="tp"></i></div><div class="blab">${r[0]}</div></div>`}).join('');
+
+const risks=[[1,"Poca asistencia por distancia, frío o falta de movilidad",3,3,"Convocar por autoridades comunales y juntas; horarios con menos frío; actividades cerca; atender en casa a quien no pueda desplazarse."],
+[2,"Salud no cuenta con personal o no confirma fechas",2,3,"Solicitud formal desde el mes 1; acuerdos en actas; si falla, charlas de orientación y derivación al establecimiento más cercano."],
+[3,"Demora de trámites de Pensión 65/seguro o requisitos no cumplidos",2,2,"Lista clara de documentos; ficha de seguimiento; aclarar que el plan orienta y no garantiza el beneficio."],
+[4,"Barrera del idioma aimara",2,3,"Materiales bilingües probados; intérprete aimara (en presupuesto); apoyo de jóvenes bilingües."],
+[5,"Voluntarios abandonan la red o son pocos",2,2,"Coordinar con colegios; capacitar; rotar tareas; reconocer con credenciales; reclutar nuevos."],
+[6,"Familias y cuidadores no asisten a talleres",2,2,"Horarios flexibles (fines de semana, ferias); contactar por teléfono a familiares fuera; sesiones breves."],
+[7,"La mesa técnica no se conforma o no se mantiene",2,3,"Convocatoria formal; acuerdos en actas; reuniones mensuales cortas; vincular con la MCLCP."],
+[8,"Maltrato, abandono o mal manejo de datos personales",2,3,"Consentimiento informado y confidencialidad; ruta de derivación acordada con CEM, DEMUNA, comisaría y salud."],
+[9,"Accidentes o malestar (frío, altura, caídas)",1,3,"Lugares seguros; descansos; acompañantes; primeros auxilios y traslado al establecimiento de salud."],
+[10,"Presupuesto insuficiente (S/ 4 725); poca movilidad prevista",2,3,"Acciones de bajo costo; locales comunales; apoyo en especie; revisar movilidad; reducir talleres si hace falta."],
+[11,"Responsables estudiantes: exámenes, vacaciones",2,2,"Cronograma flexible; repartir roles; compartir tareas con voluntarios y docente."],
+[12,"Desconfianza o rechazo a ser visitados o registrados",2,2,"Presentarse con autoridades comunales; respetar medicina tradicional; no presionar la participación."],
+[13,"Líneas de base «por levantar» y metas poco realistas",2,2,"Registro participativo en meses 1 y 2; ajustar metas antes de ejecutar actividades."]];
+const lv=s=>s>=6?'alto':s>=3?'medio':'bajo';
+const rc=(r,i)=>`<div class="card tilt a" style="--i:${i};padding:11px 14px"><p style="font-size:19px;margin:0"><b>${r[0]}. ${r[1]}</b> <span class="lvl ${lv(r[2]*r[3])}">${r[2]*r[3]}</span></p><p style="font-size:16.5px;margin:6px 0 0;color:#cfe0f5">${r[4]}</p></div>`;
+$('#rh').innerHTML=risks.filter(r=>r[2]*r[3]>=6).map((r,i)=>rc(r,i+2)).join('');
+$('#rm').innerHTML=risks.filter(r=>r[2]*r[3]<6).map((r,i)=>rc(r,i+2)).join('');
+const bg=['#7ae0a0','#c9d86a','#ffd166','#ffb266','#ff7a6b'];
+let h='';for(let p=3;p>=1;p--)for(let i=1;i<=3;i++){const s=p*i;h+=`<div class="hc" style="background:${s>=6?'#ff7a6baa':s>=3?'#ffd166aa':'#7ae0a0aa'}">${risks.filter(r=>r[2]==p&&r[3]==i).map(r=>`<div class="dot" style="animation-delay:${r[0]*.2}s">${r[0]}</div>`).join('')}</div>`}
+$('#heat').innerHTML=h;
+
+const eth=[["⚖️","Dignidad y derechos humanos","Trato respetuoso e igualitario sin importar edad, género, condición, procedencia o discapacidad."],["✋","Participación voluntaria e informada","Se explica finalidad, procedimientos y beneficios; cada persona decide libremente."],["🔒","Confidencialidad","Datos solo para fines académicos y sociales; sin identificar a participantes sin autorización."],["🌈","No discriminación","Trato equitativo; nadie excluido por razones personales, culturales, económicas o sociales."],["🧭","Responsabilidad y transparencia","Honestidad y compromiso; sin generar falsas expectativas sobre resultados o beneficios."],["🪶","Respeto a la cultura local","Prácticas, valores y organización comunitaria; diálogo intercultural sin imponer decisiones."]];
+$('#eth').innerHTML=eth.map((e,i)=>`<div class="card tilt a" style="--i:${i+2}"><div class="emoji" style="font-size:46px">${e[0]}</div><h3 style="font-size:23px">${e[1]}</h3><p style="font-size:20px">${e[2]}</p></div>`).join('');
+const acc=[["♿","Física","Espacios seguros y de fácil acceso para personas con discapacidad o movilidad reducida."],["💬","Comunicacional","Lenguaje claro y sencillo; materiales visuales y explicaciones orales."],["🗣️","Cultural y lingüística","Respeto a la diversidad lingüística; uso de la lengua local (aimara) cuando se requiera."],["💵","Económica","Reducir gastos de transporte, materiales y otros costos de asistencia."],["⏰","Flexibilidad de horarios","Considerar responsabilidades laborales, familiares y comunitarias."],["🙋","Inclusión y participación activa","Oportunidad de opinar, compartir experiencias y decidir."]];
+$('#acc').innerHTML=acc.map((e,i)=>`<div class="card tilt a" style="--i:${i+2}"><div class="emoji" style="font-size:46px">${e[0]}</div><h3 style="font-size:23px">${e[1]}</h3><p style="font-size:20px">${e[2]}</p></div>`).join('');
+
+const act=["👵 Personas adultas mayores","👨‍👩‍👧 Familiares y cuidadores","🏛️ Municipalidad Provincial","🤝 Organizaciones sociales","🩺 Salud y servicios sociales"];
+$('#orb').innerHTML=act.map(t=>`<div class="sat"><div>${t}</div></div>`).join('');
+const sats=[...document.querySelectorAll('#orb .sat')];
+(function orb(t){sats.forEach((e,i)=>{const a=t/4200+i*2*Math.PI/5,x=Math.cos(a)*250,y=Math.sin(a)*105,d=(Math.sin(a)+1)/2,sc=.75+.4*d;e.style.transform=`translate(${x}px,${y}px) scale(${sc})`;e.style.zIndex=Math.round(d*10);e.style.opacity=.6+.4*d});requestAnimationFrame(orb)})(0);
+
+/* ---------- motor ---------- */
+const slides=[...document.querySelectorAll('.slide')];
+slides.forEach(s=>{[...s.querySelectorAll('.a')].forEach((el,i)=>{if(!el.style.getPropertyValue('--i'))el.style.setProperty('--i',i)});
+ const ft=document.createElement('div');ft.className='foot';ft.innerHTML='<span>Plan de Intervención · Distrito de Yunguyo</span><span>UNA Puno · Trabajo Social</span>';s.appendChild(ft)});
+let cur=0,timer=null;
+function counters(s){s.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',pre=el.dataset.pre||'';const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);el.textContent=pre+(to*e).toLocaleString('es-PE',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(k<1)requestAnimationFrame(st)})(t0)})}
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.remove('active','past','future');s.classList.add(i==cur?'active':i<cur?'past':'future')});$('#cnt').textContent=(cur+1)+' / '+slides.length;$('#prog').style.width=((cur+1)/slides.length*100)+'%';counters(slides[cur]);location.hash=cur+1}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+function auto(){if(timer){clearInterval(timer);timer=null;$('#auto').textContent='▶ Auto'}else{$('#auto').textContent='⏸ Pausa';timer=setInterval(()=>{if(cur>=slides.length-1)go(0);else go(cur+1)},9000)}}
+$('#auto').onclick=auto;
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);else if(e.key=='Home')go(0);else if(e.key=='End')go(slides.length-1);else if(e.key=='f'||e.key=='F')$('#fs').onclick();else if(e.key=='p'||e.key=='P')auto()});
+let sx=null;addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));sx=null});
+addEventListener('wheel',(()=>{let l=0;return e=>{const n=Date.now();if(n-l<900)return;l=n;go(cur+(e.deltaY>0?1:-1))}})(),{passive:true});
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('.tilt');document.querySelectorAll('.tilt.hv').forEach(x=>{if(x!==t){x.classList.remove('hv');x.style.transform=x.dataset.base||''}});if(!t)return;if(!t.classList.contains('hv')){t.classList.add('hv');t.dataset.base=t.style.transform||''}const r=t.getBoundingClientRect(),sc=r.width/t.offsetWidth||1,x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.transform=`rotateX(${(.5-y)*14}deg) rotateY(${(x-.5)*14}deg) scale(1.03)`});
+function fit(){const s=Math.min(innerWidth/1280,(innerHeight-44)/720);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;$('#stage').style.top=((innerHeight-44)/2)+'px'}
+addEventListener('resize',fit);fit();
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+
+/* fondo animado */
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,vx:(Math.random()-.5)*.3,vy:-Math.random()*.4-.1,c:Math.random()<.3?'#f6b93b':'#7fd4ff'}))}
+addEventListener('resize',rs);rs();let tt=0;
+(function loop(){tt+=.004;const g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#050d1f');g.addColorStop(.5,'#0b2a52');g.addColorStop(1,'#10304f');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+[[.2,.3,'#19c3b1'],[.8,.7,'#ef6a4b'],[.6,.2,'#f6b93b']].forEach((o,i)=>{const x=W*o[0]+Math.sin(tt*2+i)*90,y=H*o[1]+Math.cos(tt*2+i)*70,r=cx.createRadialGradient(x,y,0,x,y,320);r.addColorStop(0,o[2]+'44');r.addColorStop(1,'transparent');cx.fillStyle=r;cx.fillRect(0,0,W,H)});
+P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.globalAlpha=.6;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});cx.globalAlpha=1;requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
